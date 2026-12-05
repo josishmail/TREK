@@ -23,6 +23,7 @@ function appWithAllowlist(corsOrigins: string[] | null) {
     else process.env.ALLOWED_ORIGINS = before;
   }
   app.post('/api/auth/login', (_req, res) => res.json({ ok: true }));
+  app.get('/plugin-frame/trip-timeline/app.js', (_req, res) => res.type('text/javascript').send('console.log(1)'));
   app.use((err: { statusCode?: number; message?: string }, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.statusCode || 500;
     res.status(status).json({ error: status < 500 ? err.message : 'Internal server error' });
@@ -71,6 +72,17 @@ describe('CORS with ALLOWED_ORIGINS set (#2543)', () => {
 
   it('refuses Origin: null', async () => {
     const res = await request(app).post('/api/auth/login').set('Origin', 'null').send({});
+    expect(res.status).toBe(403);
+  });
+
+  it('allows Origin: null on GET /plugin-frame/* without credentials', async () => {
+    const res = await request(app).get('/plugin-frame/trip-timeline/app.js').set('Origin', 'null');
+    expect(res.status).toBe(200);
+    expect(res.headers['access-control-allow-credentials']).toBeUndefined();
+  });
+
+  it('still refuses Origin: null on non-GET /plugin-frame/*', async () => {
+    const res = await request(app).post('/plugin-frame/trip-timeline/app.js').set('Origin', 'null').send({});
     expect(res.status).toBe(403);
   });
 });

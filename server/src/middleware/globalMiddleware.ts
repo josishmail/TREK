@@ -200,6 +200,19 @@ export function applyGlobalMiddleware(
   const corsOptions: cors.CorsOptions | cors.CorsOptionsDelegate<Request> = allowedOrigins
     ? (req: Request, callback: (err: Error | null, options?: cors.CorsOptions) => void) => {
         const origin = req.headers.origin;
+        // Sandboxed plugin iframes run at an opaque origin (sandbox without
+        // allow-same-origin) and send `Origin: null` when loading their own
+        // public static assets under /plugin-frame/:id/*. Those routes are
+        // unauthenticated (RPC goes over postMessage), so allow them without
+        // credentials rather than failing with 403 when ALLOWED_ORIGINS is set.
+        if (
+          origin === 'null' &&
+          (req.method === 'GET' || req.method === 'HEAD') &&
+          req.path.startsWith('/plugin-frame/')
+        ) {
+          callback(null, { origin: true, credentials: false });
+          return;
+        }
         if (!origin || allowedOrigins.includes(origin) || isSameHostOrigin(origin, req.headers.host)) {
           callback(null, { origin: true, credentials: true });
           return;
