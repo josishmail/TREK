@@ -367,7 +367,7 @@ function BackToChat({ tripId, running }: { tripId: number; running: boolean }) {
   const glass =
     'rounded-full border border-[color:var(--m-gbr)] bg-[color:var(--m-glass)] shadow-elevated backdrop-blur-[30px] backdrop-saturate-[1.8]';
   return (
-    <div className="absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+86px)] z-[42] mx-auto flex w-fit max-w-[calc(100%-2rem)] items-center gap-2 wide:bottom-[calc(env(safe-area-inset-bottom,0px)+24px)]">
+    <div className="absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+64px)] z-[42] mx-auto flex w-fit max-w-[calc(100%-2rem)] items-center gap-2 wide:bottom-[calc(env(safe-area-inset-bottom,0px)+24px)]">
       <button
         type="button"
         onClick={() => {

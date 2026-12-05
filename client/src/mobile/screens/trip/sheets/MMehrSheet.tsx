@@ -4,7 +4,7 @@ import MSheet from '../../../components/MSheet'
 import MMenuRow from '../../../components/MMenuRow'
 import { edgeFadeClass, useEdgeFade } from '../../../components/useEdgeFade'
 import type { MTripSheetsProps } from '../MTripShell'
-import { dockTabIds } from '../dockTabs'
+import { dockTabIds, leadingDockTabs } from '../dockTabs'
 import { useIsWide } from '../../../../hooks/sizeClass'
 import { useTranslation } from '../../../../i18n'
 import { useAssistantAsk } from '../../../../components/Assistant/useAssistantAsk'
@@ -20,7 +20,8 @@ export default function MMehrSheet({ planner, shell }: MTripSheetsProps) {
 
   const mobileTabs = planner.TRIP_TABS.filter(tab => !tab.desktopOnly)
   const wide = useIsWide()
-  const docked = dockTabIds(new Set(mobileTabs.map(tab => tab.id)))
+  const enabledTabIds = new Set(mobileTabs.map(tab => tab.id))
+  const docked = dockTabIds(enabledTabIds, leadingDockTabs(mobileTabs))
   const overflowTabs = wide ? [] : mobileTabs.filter(tab => !docked.has(tab.id))
 
   return (

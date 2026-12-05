@@ -893,7 +893,7 @@ export default function MTripShell({
       {/* ── Bottom dock (replaces the global bottom nav on this screen) ── */}
       {/* A tab's list fades out under the dock rather than showing in the gap below it; a map runs to the edge. */}
       {!wide && !MAP_TABS.has(trTab) && <MDockScrim />}
-      {!wide && <nav aria-label={t('mobileNav.navigation')} className="m-labelled-dock absolute inset-x-4 z-40 flex h-[62px] items-center justify-around rounded-full border border-[color:var(--m-gbr)] bg-[color:var(--m-dock)] px-3 backdrop-blur-[30px] backdrop-saturate-[1.4] bottom-[calc(env(safe-area-inset-bottom,0px)+12px)]">
+      {!wide && <nav aria-label={t('mobileNav.navigation')} className="m-labelled-dock absolute inset-x-0 bottom-0 z-40 flex h-[var(--bottom-nav-h,56px)] items-center justify-around border-t border-[color:var(--m-gbr)] bg-[color:var(--m-dock)] px-[14px] pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-[30px] backdrop-saturate-[1.4]">
         {dockTabs.map(({ id, icon: Icon }) => {
           // While More is open the dock points at More, not at the tab under it.
           const active = trTab === id && sheet?.id !== 'mehr'

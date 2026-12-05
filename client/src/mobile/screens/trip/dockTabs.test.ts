@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { DOCK_CAP, DOCK_PRIORITY, dockTabIds, pickDockTabs } from './dockTabs'
+import { DOCK_CAP, DOCK_PRIORITY, dockTabIds, leadingDockTabs, pickDockTabs } from './dockTabs'
 
-// FE-MOB-DOCK-001 to FE-MOB-DOCK-008
+// FE-MOB-DOCK-001 to FE-MOB-DOCK-009
 
 /** Alles, was ein voll ausgestatteter Trip anbieten kann, in der Reihenfolge des Docks. */
 const ALL = ['plan', 'roadtrip', 'transports', 'buchungen', 'finanzplan', 'listen']
+
+/** Ein Icon, das jeder Test-Tab teilen kann: das Dock zeichnet nur tab.icon. */
+const ICON = DOCK_PRIORITY[0].icon
 
 const ids = (enabled: string[]) => pickDockTabs(new Set(enabled)).map((tab) => tab.id)
 
@@ -36,7 +39,9 @@ describe('pickDockTabs', () => {
     expect(ids([])).toEqual([])
   })
 
-  it('FE-MOB-DOCK-005: a plugin tab never takes a seat, it belongs in the More sheet', () => {
+  it('FE-MOB-DOCK-005: a plugin behind plan stays a tile in the More sheet', () => {
+    const tabs = [{ id: 'plan', icon: ICON }, { id: 'plugin:trip-todos', icon: ICON }]
+    expect(leadingDockTabs(tabs)).toEqual([])
     expect(ids(['plugin:trip-todos', 'plan'])).toEqual(['plan'])
     expect(ids(['plugin:trip-todos', 'plugin:weather'])).toEqual([])
   })
@@ -58,5 +63,27 @@ describe('dockTabIds', () => {
 
   it('FE-MOB-DOCK-008: never names more than the dock can hold', () => {
     expect(dockTabIds(new Set([...ALL, 'plugin:trip-todos'])).size).toBe(DOCK_CAP)
+  })
+
+  it('FE-MOB-DOCK-009: a plugin the manifest puts ahead of plan leads the dock', () => {
+    // position: 0 heisst "vor dem Trip selbst" — im Dock wie in der Tableiste.
+    const tabs = [
+      { id: 'plugin:trip-todos', icon: ICON },
+      { id: 'plan', icon: ICON },
+      { id: 'transports', icon: ICON },
+    ]
+    const lead = leadingDockTabs(tabs)
+    expect(lead.map((tab) => tab.id)).toEqual(['plugin:trip-todos'])
+    const enabled = new Set(['plugin:trip-todos', ...ALL])
+    expect(pickDockTabs(enabled, lead).map((tab) => tab.id)).toEqual([
+      'plugin:trip-todos',
+      'plan',
+      'roadtrip',
+      'transports',
+      'buchungen',
+    ])
+    // Die verdraengte Kernsektion landet im More-Sheet und nicht in beiden.
+    expect(dockTabIds(enabled, lead).has('finanzplan')).toBe(false)
+    expect(dockTabIds(enabled, lead).has('plugin:trip-todos')).toBe(true)
   })
 })

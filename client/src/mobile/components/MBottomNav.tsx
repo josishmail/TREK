@@ -109,7 +109,7 @@ export default function MBottomNav() {
       )}
 
       {!overMap && <MDockScrim />}
-      <nav aria-label={t('mobileNav.navigation')} className="m-dock-vt m-labelled-dock fixed inset-x-4 z-40 flex h-[62px] items-center rounded-full border border-[color:var(--m-gbr)] bg-[color:var(--m-dock)] px-3 backdrop-blur-[30px] backdrop-saturate-[1.4] bottom-[calc(env(safe-area-inset-bottom,0px)+12px)]">
+      <nav aria-label={t('mobileNav.navigation')} className="m-dock-vt m-labelled-dock fixed inset-x-0 bottom-0 z-40 flex h-[var(--bottom-nav-h,56px)] items-center border-t border-[color:var(--m-gbr)] bg-[color:var(--m-dock)] px-3 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-[30px] backdrop-saturate-[1.4]">
         <div className="flex min-w-0 flex-1 items-center justify-around">{left.map(renderItem)}</div>
 
         {logoSlot ? (

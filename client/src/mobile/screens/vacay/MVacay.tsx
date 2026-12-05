@@ -238,7 +238,7 @@ export default function MVacay() {
 
       {/* Day entry modes */}
       {v.selectedUser && (
-        <div className="m-span-x fixed z-[30] flex justify-center bottom-[calc(var(--bottom-nav-h,84px)+2px)] wide:bottom-[calc(env(safe-area-inset-bottom,0px)+16px)]">
+        <div className="m-span-x fixed z-[30] flex justify-center bottom-[calc(var(--bottom-nav-h,56px)+12px)] wide:bottom-[calc(env(safe-area-inset-bottom,0px)+16px)]">
           <div className="flex items-center gap-[5px] rounded-full border border-[color:var(--m-shbr)] bg-[color:var(--m-sheet)] p-[5px] shadow-[0_12px_30px_-12px_rgba(0,0,0,.4)]">
             <button
               type="button"
@@ -306,7 +306,7 @@ export default function MVacay() {
         <MFab
           onClick={showToday}
           ariaLabel={todayLabel}
-          className="fixed start-[calc(50%-28px)] bottom-[calc(env(safe-area-inset-bottom,0px)+15px)] z-50"
+          className="fixed start-[calc(50%-28px)] bottom-[env(safe-area-inset-bottom,0px)] z-50"
         >
           <CalendarDays size={23} strokeWidth={2.3} aria-hidden />
         </MFab>
