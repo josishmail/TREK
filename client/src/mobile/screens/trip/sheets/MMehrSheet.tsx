@@ -4,7 +4,7 @@ import { useState } from 'react'
 import MSheet from '../../../components/MSheet'
 import { edgeFadeClass, useEdgeFade } from '../../../components/useEdgeFade'
 import type { MTripSheetsProps } from '../MTripShell'
-import { dockTabIds } from '../dockTabs'
+import { dockTabIds, leadingDockTabs } from '../dockTabs'
 import { useIsWide } from '../../../../hooks/sizeClass'
 import { useTranslation } from '../../../../i18n'
 import { useAssistantAsk } from '../../../../components/Assistant/useAssistantAsk'
@@ -43,7 +43,10 @@ export default function MMehrSheet({ planner, shell }: MTripSheetsProps) {
   // On a wide window every section has its place in the rail (MTripRail), so
   // the sheet keeps only the trip's actions.
   const wide = useIsWide()
-  const seated = wide ? new Set(mobileTabs.map(tab => tab.id)) : dockTabIds(new Set(mobileTabs.map(tab => tab.id)))
+  const enabledTabIds = new Set(mobileTabs.map(tab => tab.id))
+  const seated = wide
+    ? enabledTabIds
+    : dockTabIds(enabledTabIds, leadingDockTabs(mobileTabs))
   const gridTabs = mobileTabs.filter(tab => !seated.has(tab.id))
 
   const tileStat = (id: string): string | null => {

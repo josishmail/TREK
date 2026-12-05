@@ -313,7 +313,7 @@ export default function MVacay() {
 
       {/* Mode switch (edit only) */}
       {edit && v.selectedUser && (
-        <div className="m-span-x fixed z-[30] flex justify-center bottom-[calc(var(--bottom-nav-h,84px)+2px)] wide:bottom-[calc(env(safe-area-inset-bottom,0px)+16px)]">
+        <div className="m-span-x fixed z-[30] flex justify-center bottom-[calc(var(--bottom-nav-h,56px)+12px)] wide:bottom-[calc(env(safe-area-inset-bottom,0px)+16px)]">
           <div className="flex items-center gap-[5px] rounded-full border border-[color:var(--m-shbr)] bg-[color:var(--m-sheet)] p-[5px] shadow-[0_12px_30px_-12px_rgba(0,0,0,.4)]">
             <button
               type="button"
@@ -385,7 +385,7 @@ export default function MVacay() {
         type="button"
         onClick={v.toggleView}
         aria-label={edit ? t('mobileVacay.viewYear') : t('mobileVacay.editCalendar')}
-        className={`fixed start-[calc(50%+var(--m-rail-w,0px)/2-28px)] z-50 flex h-14 w-14 items-center justify-center rounded-full transition-[background,color] duration-300 ease-in-out bottom-[calc(env(safe-area-inset-bottom,0px)+15px)] ${
+        className={`fixed start-[calc(50%+var(--m-rail-w,0px)/2-28px)] z-50 flex h-14 w-14 items-center justify-center rounded-full transition-[background,color] duration-300 ease-in-out bottom-[env(safe-area-inset-bottom,0px)] ${
           edit
             ? 'border-2 border-[color:var(--m-act)] bg-[color:var(--m-sheetop)] text-m-ink'
             : 'bg-m-act text-m-actfg shadow-[0_8px_20px_-6px_rgba(0,0,0,.4)]'
