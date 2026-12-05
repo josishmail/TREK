@@ -6,7 +6,7 @@ import {
   CalendarDays, ChevronDown, ChevronLeft, Download, FileDown, List, Map as MapIcon, PanelLeftClose, PanelLeftOpen, Plane, Route, SlidersHorizontal, Trash2, Upload,
 } from 'lucide-react'
 import { useTripPlanner } from '../../../pages/tripPlanner/useTripPlanner'
-import { pickDockTabs } from './dockTabs'
+import { leadingDockTabs, pickDockTabs } from './dockTabs'
 import MBadge from '../../components/MBadge'
 import MIconBtn from '../../components/MIconBtn'
 import { useActivePill } from '../../components/useActivePill'
@@ -15,6 +15,7 @@ import MPlanTimeline from './plan/MPlanTimeline'
 import MMapArea from './map/MMapArea'
 import MPlacesBrowser from './places/MPlacesBrowser'
 import MTripTabPanel from './tabs/MTripTabPanel'
+import { usePluginStore } from '../../../store/pluginStore'
 import MTripSheets from './sheets/MTripSheets'
 import MReceiptScanButton from './tabs/MReceiptScanButton'
 import { MTripOpening } from './MTripLoadingSplash'
@@ -306,6 +307,14 @@ export default function MTripShell({
   const dayPill = useActivePill(dayRail, '[aria-current="true"]', `${railDayId}:${days.map(d => d.id).join(',')}:${language}`)
 
   const trTab = planner.activeTab
+  // A fillsTop plugin tab opens its frame at the safe area, so the shell's top row
+  // lands on top of the plugin's own first row: it has to let taps through, or the
+  // plugin's header would be dead under the shell's chrome. Read here, with the
+  // other hooks: the trip is not loaded yet on the first render, and a hook below
+  // the `if (!trip) return null` guard would change the hook count between renders.
+  const fillsTopTab = usePluginStore((s) =>
+    trTab.startsWith('plugin:') ? s.getById(trTab.slice('plugin:'.length))?.tripPage?.fillsTop === true : false,
+  )
 
   // The tour editor is a tab on a large screen only; a phone, or a window narrowed
   // to one, keeps its tours in the places browser.
@@ -515,7 +524,7 @@ export default function MTripShell({
 
   const mobileTabs = planner.TRIP_TABS.filter(tab => !tab.desktopOnly)
   const enabledTabIds = new Set(mobileTabs.map(tab => tab.id))
-  const dockTabs = pickDockTabs(enabledTabIds)
+  const dockTabs = pickDockTabs(enabledTabIds, leadingDockTabs(mobileTabs))
   const tabLabel = (id: string) => mobileTabs.find(tab => tab.id === id)?.label ?? id
 
   // While the trip runs, today's chip carries a ring and a dot (#2392). That mark
@@ -673,7 +682,7 @@ export default function MTripShell({
       )}
 
       {/* ── Top controls (z-42 — above every layer incl. tab overlays) ── */}
-      <div className={`${CHROME_ROW} z-[42] flex h-10 items-center justify-between top-[var(--m-safe-top,12px)] ${chromeSpan}`}>
+      <div className={`${CHROME_ROW} z-[42] flex h-10 items-center justify-between top-[var(--m-safe-top,12px)] ${chromeSpan} ${fillsTopTab ? 'pointer-events-none [&>*]:pointer-events-auto' : ''}`}>
         <MIconBtn ariaLabel={t('common.back')} onClick={goBack} className="backdrop-blur-[24px] backdrop-saturate-[1.7]">
           <ChevronLeft size={19} strokeWidth={2.2} />
         </MIconBtn>
@@ -835,7 +844,9 @@ export default function MTripShell({
             the tab entry the planner already builds (id, label, icon). */}
         {/* The tours tab and the journal put their own controls here instead (tabHeadSlot.ts). */}
         {(trTab === 'tour-planner' || trTab === 'journal') && <div ref={setTabHeadSlot} className="pointer-events-auto absolute inset-x-[52px] top-1/2 flex -translate-y-1/2 items-center gap-2" />}
-        {trTab.startsWith('plugin:') && (() => {
+        {/* A fillsTop plugin names itself in its own first row, which starts at the
+            safe area: a pill here would sit on top of that row's own title. */}
+        {trTab.startsWith('plugin:') && !fillsTopTab && (() => {
           const tab = planner.TRIP_TABS.find(x => x.id === trTab)
           if (!tab) return null
           const Icon = tab.icon

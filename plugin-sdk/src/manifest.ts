@@ -65,7 +65,10 @@ export interface ManifestAction {
 export interface ManifestCapabilities {
   settingsUi?: boolean;
   widget?: { title?: string; defaultSize?: string; slot?: 'sidebar' | 'hero' | 'place-detail' | 'day-detail' | 'reservation-detail' };
-  tripPage?: { replaces?: string[]; position?: number };
+  /** `fillsTop`: the plugin draws its own first row and wants the trip shell's
+   * reserved band above a plugin frame dropped, so its frame starts at the safe
+   * area and the shell's floating chrome overlays it (mobile screens). */
+  tripPage?: { replaces?: string[]; position?: number; fillsTop?: boolean };
   notificationChannel?: { title?: string; events?: string[] };
   routeProfiles?: Array<{ id: string; label: string; icon?: string }>;
   /** Chips in the trip map's Explore places pill, answered by the poiCategoryProvider
@@ -279,7 +282,7 @@ export function validateManifest(raw: unknown): ValidationResult {
 
   const capabilities = (m.capabilities ?? undefined) as {
     widget?: { slot?: unknown };
-    tripPage?: { replaces?: unknown; position?: unknown };
+    tripPage?: { replaces?: unknown; position?: unknown; fillsTop?: unknown };
     notificationChannel?: { title?: unknown; events?: unknown };
     routeProfiles?: unknown;
     poiCategories?: unknown;
@@ -307,6 +310,9 @@ export function validateManifest(raw: unknown): ValidationResult {
     }
     if (tripPage.position !== undefined && (typeof tripPage.position !== 'number' || !Number.isInteger(tripPage.position) || tripPage.position < 0 || tripPage.position > MANIFEST_TRIP_PAGE_POSITION_MAX)) {
       errors.push(`capabilities.tripPage.position must be an integer between 0 and ${MANIFEST_TRIP_PAGE_POSITION_MAX}`);
+    }
+    if (tripPage.fillsTop !== undefined && typeof tripPage.fillsTop !== 'boolean') {
+      errors.push('capabilities.tripPage.fillsTop must be a boolean');
     }
   }
   // Mirrors the server's PLUGIN_CHANNEL_EVENTS. Admin-scoped events (version_available)
