@@ -616,6 +616,31 @@ describe('moveAssignment', () => {
 
 // ── participants ──────────────────────────────────────────────────────────────
 
+describe('moveWithTime', () => {
+  it('ASG-SVC-057: moves the stop and sets its times together', async () => {
+    const { trip, day, place } = fixture();
+    const target = createDay(testDb, trip.id);
+    const a = createDayAssignment(testDb, day.id, place.id);
+    const r = await svc.moveWithTime(a.id, target.id, null, '15:00', '16:30');
+    expect(r.oldDayId).toBe(day.id);
+    expect(r.assignment).toMatchObject({ id: a.id, day_id: target.id });
+    const row = await assignmentRow(a.id);
+    expect({ day_id: row.day_id, assignment_time: row.assignment_time, assignment_end_time: row.assignment_end_time })
+      .toEqual({ day_id: target.id, assignment_time: '15:00', assignment_end_time: '16:30' });
+  });
+
+  it('ASG-SVC-058: a failing time write leaves the stop on its old day', async () => {
+    const { trip, day, place } = fixture();
+    const target = createDay(testDb, trip.id);
+    const a = createDayAssignment(testDb, day.id, place.id, { order_index: 4 });
+    const spy = vi.spyOn(svc, 'updateTime').mockRejectedValueOnce(new Error('boom'));
+    await expect(svc.moveWithTime(a.id, target.id, null, '15:00', null)).rejects.toThrow('boom');
+    spy.mockRestore();
+    const row = await assignmentRow(a.id);
+    expect({ day_id: row.day_id, order_index: row.order_index }).toEqual({ day_id: day.id, order_index: 4 });
+  });
+});
+
 describe('getParticipants / setParticipants', () => {
   it('ASG-SVC-017: setParticipants replaces the list and returns the joined rows', async () => {
     const { user, trip, day, place } = fixture();

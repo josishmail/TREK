@@ -1,5 +1,5 @@
 import { PLUGIN_SESSION_MAX_KEYS, PLUGIN_SESSION_MAX_KEY_LENGTH, PLUGIN_SESSION_MAX_VALUE_BYTES } from './index.js';
-import type { PluginContext, PluginDefinition, PluginRequest, PluginResponse, Trip, Place, Day, Reservation, PackingItem, TripFile, BudgetItem, User, NotificationMessage, PluginActionResult, PluginSessionStorage } from './index.js';
+import type { PluginContext, PluginDefinition, PluginRequest, PluginResponse, Trip, Place, Day, Reservation, Assignment, PackingItem, TripFile, BudgetItem, User, NotificationMessage, PluginActionResult, PluginSessionStorage } from './index.js';
 import { CHANNEL_EVENTS } from './manifest.js';
 import { PermissionDenied, HOOK_PERMISSION, USER_DATA_PERMISSION, EVENTS_PERMISSION, JOBS_PERMISSION } from './permissions.js';
 import {
@@ -211,6 +211,16 @@ export interface MockHost {
 // The caps, the refusal texts and the NUL refusal come from plugin-data-contract.ts,
 // a byte-identical copy of the host's. ---
 const FORBIDDEN_SQL = /\b(ATTACH|DETACH|VACUUM|PRAGMA|RECURSIVE|LOAD_EXTENSION)\b/i;
+
+/** itinerary.setTime/move times: "HH:MM", null/'' clears, undefined keeps. */
+function applyTimes(a: Record<string, unknown>, times: { placeTime?: string | null; endTime?: string | null } | undefined): void {
+  for (const [k, col] of [['placeTime', 'assignment_time'], ['endTime', 'assignment_end_time']] as const) {
+    const v = times?.[k];
+    if (v === undefined) continue;
+    if (v !== null && v !== '' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) throw new Error(`BAD_PARAMS: ${k} must be HH:MM`);
+    a[col] = v || null;
+  }
+}
 
 /**
  * The host's checks on one SQL text, in the order the host runs them. The
@@ -1427,6 +1437,27 @@ export function createMockHost(opts: MockHostOptions = {}): MockHost {
           const assignment = { id: (t.assignments?.length ?? 0) + 1, day_id: dayId, place_id: placeId, notes: notes ?? null };
           (t.assignments ??= []).push(assignment);
           return assignment;
+        },
+        async setTime(tripId, assignmentId, times) {
+          need('db:write:itinerary', 'itinerary.setTime');
+          const t = assertMember(tripId, requireActingUser());
+          assertEdit(t, 'canEditDays', tripId);
+          const a = rows((t.assignments ??= [])).find((x) => x.id === assignmentId);
+          if (!a) throw new Error(`RESOURCE_FORBIDDEN: no assignment ${assignmentId} on trip ${tripId}`);
+          applyTimes(a, times);
+          return a as unknown as Assignment;
+        },
+        async move(tripId, assignmentId, dayId, _orderIndex, times) {
+          need('db:write:itinerary', 'itinerary.move');
+          const t = assertMember(tripId, requireActingUser());
+          assertEdit(t, 'canEditDays', tripId);
+          const a = rows((t.assignments ??= [])).find((x) => x.id === assignmentId);
+          if (!a) throw new Error(`RESOURCE_FORBIDDEN: no assignment ${assignmentId} on trip ${tripId}`);
+          // Validate before writing anything: the host does both in one transaction.
+          const next = { ...a };
+          applyTimes(next, times);
+          Object.assign(a, next, { day_id: dayId });
+          return a as unknown as Assignment;
         },
         async unassign(tripId, assignmentId) {
           need('db:write:itinerary', 'itinerary.unassign');

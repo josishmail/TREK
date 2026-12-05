@@ -88,9 +88,21 @@ function build(opts: { canEdit?: boolean } = {}) {
     placeExists: vi.fn((placeId: number, tripId: number) => placeId === 7 && tripId === 1),
     createAssignment: vi.fn(() => ({ id: 30, day_id: 3, place_id: 7 })),
     getAssignmentForTrip: vi.fn((id: number, tripId: number) =>
-      id === 30 && tripId === 1 ? { id: 30, day_id: 3 } : undefined,
+      id === 30 && tripId === 1 ? { id: 30, day_id: 3, assignment_time: '09:00', assignment_end_time: '10:00' } : undefined,
     ),
     deleteAssignment: vi.fn(),
+    updateTime: vi.fn((id: number, start: string | null, end: string | null) => ({
+      assignment: { id, assignment_time: start, assignment_end_time: end },
+      reordered: start === '18:00' ? { dayId: 3, orderedIds: [31, 30] } : null,
+      vias: null,
+    })),
+    moveAssignment: vi.fn((id: number) => ({ assignment: { id, day_id: 3 }, oldDayId: 2 })),
+    moveWithTime: vi.fn((id: number, _day: number, _o: unknown, start: string | null, end: string | null) => ({
+      assignment: { id, day_id: 3, assignment_time: start, assignment_end_time: end },
+      oldDayId: 2,
+      reordered: null,
+      vias: null,
+    })),
     reconcile: vi.fn(),
   } as unknown as AssignmentsService & Record<string, ReturnType<typeof vi.fn>>;
   const realtime = { broadcast: vi.fn() } as unknown as RealtimeService & { broadcast: ReturnType<typeof vi.fn> };
@@ -289,6 +301,66 @@ describe('ItineraryRpc', () => {
       .dispatch(req('itinerary.unassign', { tripId: 1, assignmentId: 404 }), 42)) as RpcError;
     expect(res.error.message).toBe('no assignment 404 on trip 1');
     expect(f.assignments.deleteAssignment).not.toHaveBeenCalled();
+  });
+
+  it('ITIN-RPC-009 setTime writes both times and keeps an omitted one as stored', async () => {
+    const f = build();
+    const host = f.host('db:write:itinerary');
+    const res = await host.dispatch(req('itinerary.setTime', { tripId: 1, assignmentId: 30, placeTime: '11:15', endTime: '12:30' }), 42);
+    expect(res.ok).toBe(true);
+    expect(f.assignments.updateTime).toHaveBeenLastCalledWith(30, '11:15', '12:30');
+    await host.dispatch(req('itinerary.setTime', { tripId: 1, assignmentId: 30, endTime: '13:00' }), 42);
+    expect(f.assignments.updateTime).toHaveBeenLastCalledWith(30, '09:00', '13:00');
+    await host.dispatch(req('itinerary.setTime', { tripId: 1, assignmentId: 30, placeTime: null, endTime: '' }), 42);
+    expect(f.assignments.updateTime).toHaveBeenLastCalledWith(30, null, null);
+    expect(f.realtime.broadcast).toHaveBeenCalledWith(1, 'assignment:updated', expect.anything());
+    expect(f.assignments.reconcile).toHaveBeenCalledTimes(3);
+  });
+
+  it('ITIN-RPC-010 setTime broadcasts the re-sorted day when the start moved', async () => {
+    const f = build();
+    await f.host('db:write:itinerary').dispatch(req('itinerary.setTime', { tripId: 1, assignmentId: 30, placeTime: '18:00' }), 42);
+    expect(f.realtime.broadcast).toHaveBeenCalledWith(1, 'assignment:reordered', { dayId: 3, orderedIds: [31, 30] });
+  });
+
+  it('ITIN-RPC-011 setTime refuses malformed times, other trips and readers', async () => {
+    const f = build();
+    const host = f.host('db:write:itinerary');
+    const bad = (await host.dispatch(req('itinerary.setTime', { tripId: 1, assignmentId: 30, placeTime: '9am' }), 42)) as RpcError;
+    expect(bad.error.message).toBe('placeTime must be HH:MM');
+    const other = (await host.dispatch(req('itinerary.setTime', { tripId: 1, assignmentId: 404, placeTime: '09:00' }), 42)) as RpcError;
+    expect(other.error.message).toBe('no assignment 404 on trip 1');
+    const ro = (await build({ canEdit: false }).host('db:write:itinerary')
+      .dispatch(req('itinerary.setTime', { tripId: 1, assignmentId: 30, placeTime: '09:00' }), 42)) as RpcError;
+    expect(ro.error.message).toBe('no permission to edit trip 1');
+    expect(f.assignments.updateTime).not.toHaveBeenCalled();
+  });
+
+  it('ITIN-RPC-012 move goes to a day of the same trip only', async () => {
+    const f = build();
+    const host = f.host('db:write:itinerary');
+    const res = await host.dispatch(req('itinerary.move', { tripId: 1, assignmentId: 30, dayId: 3 }), 42);
+    expect(res.ok).toBe(true);
+    expect(f.assignments.moveAssignment).toHaveBeenCalledWith(30, 3, null);
+    expect(f.realtime.broadcast).toHaveBeenCalledWith(1, 'assignment:moved', { assignment: { id: 30, day_id: 3 }, oldDayId: 2, newDayId: 3 });
+    const res2 = (await host.dispatch(req('itinerary.move', { tripId: 1, assignmentId: 30, dayId: 404 }), 42)) as RpcError;
+    expect(res2.error.message).toBe('no day 404 on trip 1');
+    expect(f.assignments.moveAssignment).toHaveBeenCalledTimes(1);
+  });
+
+  it('ITIN-RPC-013 move with times moves and re-times in one service call', async () => {
+    const f = build();
+    const host = f.host('db:write:itinerary');
+    const res = await host.dispatch(req('itinerary.move', { tripId: 1, assignmentId: 30, dayId: 3, placeTime: '15:00' }), 42);
+    expect(res.ok).toBe(true);
+    // The omitted end keeps what is stored.
+    expect(f.assignments.moveWithTime).toHaveBeenCalledWith(30, 3, null, '15:00', '10:00');
+    expect(f.assignments.moveAssignment).not.toHaveBeenCalled();
+    expect(f.realtime.broadcast).toHaveBeenCalledWith(1, 'assignment:moved', expect.objectContaining({ oldDayId: 2, newDayId: 3 }));
+    expect(f.realtime.broadcast).toHaveBeenCalledWith(1, 'assignment:updated', expect.anything());
+    const bad = (await host.dispatch(req('itinerary.move', { tripId: 1, assignmentId: 30, dayId: 3, endTime: '25:00' }), 42)) as RpcError;
+    expect(bad.error.message).toBe('endTime must be HH:MM');
+    expect(f.assignments.moveWithTime).toHaveBeenCalledTimes(1);
   });
 
   it('ITIN-RPC-008 the class is listed in its module providers', () => {
