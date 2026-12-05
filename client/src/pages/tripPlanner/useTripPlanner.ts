@@ -252,11 +252,33 @@ export function useTripPlanner() {
   // tab because it is an explicit request for this one, and it is read in the
   // initializer rather than an effect so the planner never paints the plan view
   // first and swaps a frame later.
+  const explicitTab = useRef<boolean>(false)
   const [activeTab, setActiveTab] = useState<string>(() => {
     const requested = searchParams.get('tab')
-    if (requested && isDeepLinkableTripTab(requested)) return requested
-    return sessionStorage.getItem(`trip-tab-${tripId}`) || 'plan'
+    if (requested && isDeepLinkableTripTab(requested)) {
+      explicitTab.current = true
+      return requested
+    }
+    const saved = sessionStorage.getItem(`trip-tab-${tripId}`)
+    if (saved) {
+      explicitTab.current = true
+      return saved
+    }
+    return TRIP_TABS[0]?.id || 'plan'
   })
+
+  // When a trip opens fresh (no ?tab= and no saved session tab), promote the
+  // leading tab (e.g. a position: 0 plugin) once the plugin feed arrives.
+  const defaultTabSettled = useRef<boolean>(false)
+  useEffect(() => {
+    if (explicitTab.current || defaultTabSettled.current || !pluginsLoaded) return
+    defaultTabSettled.current = true
+    const first = TRIP_TABS[0]?.id
+    if (first && first !== activeTab) {
+      setActiveTab(first)
+      if (tripId) sessionStorage.setItem(`trip-tab-${tripId}`, first)
+    }
+  }, [pluginsLoaded, tripPluginIds])
 
   useEffect(() => {
     // Don't evict a saved plugin tab before the plugin feed has loaded.
@@ -274,6 +296,7 @@ export function useTripPlanner() {
   }, [activeTab, enabledAddons, addonsLoaded, tripPluginIds, pluginsLoaded, isMobile, largeTouch, journal.settled, journal.openJournalId])
 
   const handleTabChange = (rawTabId: string): void => {
+    explicitTab.current = true
     // A core tab a plugin replaced is gone from the bar, but a programmatic jump
     // (e.g. onNavigateToFiles) could still target it and render a dead panel with
     // no active pill — fall back to the plan view like the invalid-tab guard does.

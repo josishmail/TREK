@@ -456,6 +456,21 @@ describe('useTripPlanner — tabs', () => {
     expect(result.current.activeTab).toBe('plugin:late')
   })
 
+  it('FE-TP-HOOK-021b: a fresh trip open defaults to a position: 0 plugin tab', async () => {
+    usePluginStore.setState({
+      plugins: [
+        { id: 'trip-timeline', name: 'Timeline', type: 'trip-page', icon: null, tripPage: { position: 0 } },
+      ] as never,
+      loaded: true,
+    })
+    seedTrip()
+
+    const { result } = await renderPlanner()
+
+    expect(result.current.TRIP_TABS[0].id).toBe('plugin:trip-timeline')
+    expect(result.current.activeTab).toBe('plugin:trip-timeline')
+  })
+
   // ── ?tab= deep link (startup destination, shortcuts, wrapper apps) ──────────
 
   it('FE-TP-HOOK-104: ?tab= opens that tab on the very first render and clears the param', async () => {
