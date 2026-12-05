@@ -729,6 +729,8 @@ export const PLUGIN_METHOD_OUTPUT = {
   'days.delete': HOST,
   'itinerary.assign': row('assignment'),
   'itinerary.unassign': HOST,
+  'itinerary.setTime': row('assignment'),
+  'itinerary.move': row('assignment'),
   'trips.update': row('trip'),
   'meta.get': HOST,
   'meta.set': HOST,

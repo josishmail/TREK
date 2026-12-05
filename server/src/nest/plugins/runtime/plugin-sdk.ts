@@ -291,6 +291,9 @@ export interface PluginContext {
   itinerary: {
     assign(tripId: number, dayId: number, placeId: number, notes?: string | null): Promise<unknown>;
     unassign(tripId: number, assignmentId: number): Promise<{ deleted: boolean }>;
+    // A visit's own start/end ("HH:MM"; null clears, omitted keeps). Re-sorts the day.
+    setTime(tripId: number, assignmentId: number, times: { placeTime?: string | null; endTime?: string | null }): Promise<unknown>;
+    move(tripId: number, assignmentId: number, dayId: number, orderIndex?: number | null, times?: { placeTime?: string | null; endTime?: string | null }): Promise<unknown>;
   };
   // Your OWN namespaced key/value store attached to a trip/place/day (#1429), so
   // you can enrich core entities without forking the schema. The entity must belong
@@ -974,6 +977,8 @@ export function createPluginContext(
     itinerary: {
       assign: (tripId, dayId, placeId, notes) => t.rpc('itinerary.assign', { tripId, dayId, placeId, notes, _inv: invocationId }),
       unassign: (tripId, assignmentId) => t.rpc('itinerary.unassign', { tripId, assignmentId, _inv: invocationId }) as Promise<{ deleted: boolean }>,
+      setTime: (tripId, assignmentId, times) => t.rpc('itinerary.setTime', { tripId, assignmentId, placeTime: times?.placeTime, endTime: times?.endTime, _inv: invocationId }),
+      move: (tripId, assignmentId, dayId, orderIndex, times) => t.rpc('itinerary.move', { tripId, assignmentId, dayId, orderIndex, placeTime: times?.placeTime, endTime: times?.endTime, _inv: invocationId }),
     },
     meta: {
       get: (entityType, entityId, key) => t.rpc('meta.get', { entityType, entityId, key, _inv: invocationId }),

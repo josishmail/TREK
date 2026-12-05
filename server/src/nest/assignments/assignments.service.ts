@@ -395,6 +395,25 @@ export class AssignmentsService {
   }
 
   /**
+   * A move to another day plus the visit's new start/end, all or nothing: the
+   * plugin twin of dragging a stop to another day and time. Both steps nest as
+   * savepoints, so a refused time leaves the stop on its old day.
+   */
+  async moveWithTime(
+    id: string | number,
+    newDayId: unknown,
+    orderIndex: number | null | undefined,
+    placeTime: unknown,
+    endTime: unknown,
+  ) {
+    return await this.uow.transactional(async () => {
+      const { oldDayId } = await this.moveAssignment(id, newDayId, orderIndex);
+      const timed = await this.updateTime(id, placeTime, endTime);
+      return { ...timed, oldDayId };
+    });
+  }
+
+  /**
    * A Tour fills its day, so a day holds it at most once. Both ways a stop
    * lands on a day (create and move) call this inside the transaction that
    * writes it, so two concurrent requests cannot both pass the check. Move

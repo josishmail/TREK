@@ -360,6 +360,11 @@ export interface PluginContext {
   itinerary: {
     assign(tripId: number, dayId: number, placeId: number, notes?: string | null): Promise<Assignment>;
     unassign(tripId: number, assignmentId: number): Promise<{ deleted: boolean }>;
+    // A visit's own start/end ("HH:MM"; null clears, omitted keeps what is stored).
+    // A start that moved puts the day back in time order, as in the planner.
+    setTime(tripId: number, assignmentId: number, times: { placeTime?: string | null; endTime?: string | null }): Promise<Assignment>;
+    // Moves a visit to another day of the same trip.
+    move(tripId: number, assignmentId: number, dayId: number, orderIndex?: number | null, times?: { placeTime?: string | null; endTime?: string | null }): Promise<Assignment>;
   };
   // Your OWN namespaced key/value store on a trip/place/day (#1429) — enrich core
   // entities without forking the schema. Needs `db:meta`; the entity must belong to

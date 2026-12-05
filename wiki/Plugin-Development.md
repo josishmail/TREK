@@ -286,7 +286,7 @@ exports the list per method as `PLUGIN_METHOD_RESULT`:
 | `ctx.trips.create(input)` | create a **new trip owned by the acting user** (importers) — `title` required, plus `description?`/`start_date?`/`end_date?`/`currency?`/`reminder_days?`/`day_count?`; without `currency` the trip takes the acting user's display currency, then the instance default, then EUR | `db:create:trips` (+ `trip_create`) |
 | `ctx.places` | `create(tripId, fields)` / `update(tripId, placeId, fields)` / `delete(tripId, placeId)` | `db:write:places` |
 | `ctx.days` | `create(tripId, {date?, notes?, dated?})` / `update(tripId, dayId, {notes?, title?})` / `delete(tripId, dayId)`. `dated: true` adds the calendar day after the trip's last date and extends the trip to it, on a trip with dates only and never next to `date`. `delete` works as in the planner (see [Deleting a day](Day-Plans-and-Notes#deleting-a-day)) and refuses the last day of a trip with `BAD_PARAMS` | `db:write:days` |
-| `ctx.itinerary` | `assign(tripId, dayId, placeId, notes?)` / `unassign(tripId, assignmentId)` — place↔day | `db:write:itinerary` |
+| `ctx.itinerary` | `assign(tripId, dayId, placeId, notes?)` / `unassign(tripId, assignmentId)` — place↔day; `setTime(tripId, assignmentId, { placeTime?, endTime? })` — a visit's own `HH:MM` start/end (null clears, omitted keeps; a moved start re-sorts the day); `move(tripId, assignmentId, dayId, orderIndex?, { placeTime?, endTime? }?)` — to another day, optionally re-timed in the same transaction | `db:write:itinerary` |
 | `ctx.meta` | `get` / `set` / `list` / `delete` your **own** namespaced data on a `trip`/`place`/`day`/`reservation`/`accommodation` (enrich core entities without forking the schema) | `db:meta` |
 | `ctx.packing` | `list(tripId)` — a trip's packing items (membership-checked, respects private-item visibility) | `db:read:packing` |
 | `ctx.files` | `list(tripId)` — a trip's files, trash excluded (membership-checked) | `db:read:files` |
@@ -1506,7 +1506,7 @@ install (and by `trek-plugin validate` and registry CI, which check against the 
 | `db:write:costs` | `ctx.costs.create/update/delete` (Costs addon + acting user's `budget_edit`) |
 | `db:write:places` | `ctx.places.create/update/delete` (acting user's `place_edit`) |
 | `db:write:days` | `ctx.days.create/update/delete` (acting user's `day_edit`) |
-| `db:write:itinerary` | `ctx.itinerary.assign/unassign` (acting user's `day_edit`) |
+| `db:write:itinerary` | `ctx.itinerary.assign/unassign/setTime/move` (acting user's `day_edit`) |
 | `db:write:trips` | `ctx.trips.update` (acting user's `trip_edit`) |
 | `db:write:packing` | `ctx.packing.create/update/delete` (acting user's `packing_edit`; private items stay owner-scoped) |
 | `db:meta` | `ctx.meta.*` — your own namespaced data on a trip/place/day/reservation/accommodation |
