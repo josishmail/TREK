@@ -11,6 +11,7 @@ import MListsTab from './MListsTab'
 import MRoadtripTab from '../roadtrip/MRoadtripTab'
 import MJourneyDetail from '../../journey/MJourneyDetail'
 import PluginFrame from '../../../../components/Plugins/PluginFrame'
+import { usePluginStore } from '../../../../store/pluginStore'
 
 // The desktop's tour editor, map stage included: loaded the first time a large screen opens the tab.
 const MTourWorkspace = lazyWithRetry(() => import('../tours/MTourWorkspace'))
@@ -24,10 +25,17 @@ const MTourWorkspace = lazyWithRetry(() => import('../tours/MTourWorkspace'))
  * while the surrounding chrome (top controls, day chips, dock) stays usable.
  */
 export default function MTripTabPanel({ planner, shell, tab }: MTripTabPanelProps) {
+  // A plugin that paints its own first row (capabilities.tripPage.fillsTop) takes
+  // the band the shell would otherwise reserve for its floating chrome: its frame
+  // starts at the safe area and the back chip overlays the plugin's own header.
+  const fillsTop = usePluginStore((s) =>
+    tab.startsWith('plugin:') ? s.getById(tab.slice('plugin:'.length))?.tripPage?.fillsTop === true : false,
+  )
   // Trip-page plugin tab — the same sandboxed frame the desktop planner mounts,
   // between the floating top controls and the dock. Both clearances come from the
   // variables TabScroller uses, so the frame cannot drift away from the native
-  // tabs: the top one kept the plugin's first row under the z-42 back button, and
+  // tabs: by default the top one keeps the plugin's first row under the z-42 back
+  // button (a fillsTop plugin opts out and takes that row itself), and
   // the bottom one was a copy of 84px that ignored the safe area on the devices
   // that have one. The frame also states its surface, so the plugin knows it is
   // expected to fill and scroll itself rather than report a height.
@@ -37,7 +45,9 @@ export default function MTripTabPanel({ planner, shell, tab }: MTripTabPanelProp
   if (tab.startsWith('plugin:')) {
     return (
       <div
-        className="absolute inset-0 pt-[calc(var(--m-safe-top,12px)+58px)] pb-[calc(var(--bottom-nav-h,84px)+22px)]"
+        className={`absolute inset-0 pb-[calc(var(--bottom-nav-h,56px)+8px)] ${
+          fillsTop ? 'pt-[var(--m-safe-top,12px)]' : 'pt-[calc(var(--m-safe-top,12px)+58px)]'
+        }`}
       >
         <PluginFrame
           pluginId={tab.slice('plugin:'.length)}

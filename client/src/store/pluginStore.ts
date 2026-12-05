@@ -58,7 +58,9 @@ export interface ActivePlugin {
   /** How a trip-page plugin sits in the planner tab bar: which core tabs it
    * replaces while active ('plan' never — enforced server-side) and its
    * preferred 0-based tab index. */
-  tripPage?: { replaces?: string[]; position?: number }
+  /** `fillsTop`: the plugin draws its own first row, so the phone trip screen
+   * drops the band it reserves above a plugin frame (see MTripTabPanel). */
+  tripPage?: { replaces?: string[]; position?: number; fillsTop?: boolean }
   /** The plugin ships a settings.html the user-settings page frames. */
   settingsUi?: true
   /** Routing profiles the planner's route toggle offers (routeProvider hook;

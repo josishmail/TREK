@@ -141,7 +141,9 @@ function routeProfilesOf(capabilities: string, granted: string): ActivePlugin['r
 
 function tripPageOf(capabilities: string): ActivePlugin['tripPage'] {
   try {
-    const c = JSON.parse(capabilities || '{}') as { tripPage?: { replaces?: unknown; position?: unknown } };
+    const c = JSON.parse(capabilities || '{}') as {
+      tripPage?: { replaces?: unknown; position?: unknown; fillsTop?: unknown };
+    };
     const tp = c.tripPage;
     if (!tp || typeof tp !== 'object') return undefined;
     const replaces = Array.isArray(tp.replaces)
@@ -151,8 +153,13 @@ function tripPageOf(capabilities: string): ActivePlugin['tripPage'] {
       typeof tp.position === 'number' && Number.isInteger(tp.position) && tp.position >= 0 && tp.position <= 50
         ? tp.position
         : undefined;
-    if (!replaces.length && position === undefined) return undefined;
-    return { ...(replaces.length ? { replaces } : {}), ...(position !== undefined ? { position } : {}) };
+    const fillsTop = tp.fillsTop === true;
+    if (!replaces.length && position === undefined && !fillsTop) return undefined;
+    return {
+      ...(replaces.length ? { replaces } : {}),
+      ...(position !== undefined ? { position } : {}),
+      ...(fillsTop ? { fillsTop: true } : {}),
+    };
   } catch {
     return undefined;
   }

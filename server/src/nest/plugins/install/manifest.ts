@@ -63,6 +63,12 @@ export interface TripPageCapability {
   replaces?: string[];
   /** Preferred 0-based index for the plugin's tab; omitted = appended after the core tabs. */
   position?: number;
+  /**
+   * The plugin paints its own first row, so on the phone trip screen the shell
+   * drops the band it reserves above a plugin frame (the back chip then floats
+   * over the plugin's own header instead of sitting on an empty strip above it).
+   */
+  fillsTop?: boolean;
 }
 
 /** Config for a plugin that implements the `notificationChannel` hook. */
@@ -391,6 +397,12 @@ function parseCapabilities(raw: unknown): PluginCapabilities {
         );
       }
       page.position = tp.position;
+    }
+    if (tp.fillsTop !== undefined) {
+      if (typeof tp.fillsTop !== 'boolean') {
+        throw new ManifestError('capabilities.tripPage.fillsTop must be a boolean');
+      }
+      if (tp.fillsTop) page.fillsTop = true;
     }
     if (Object.keys(page).length) out.tripPage = page;
   }
