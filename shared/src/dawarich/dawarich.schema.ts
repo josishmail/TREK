@@ -248,7 +248,7 @@ export const dawarichAcceptSchema = z.object({
   bucketListItemId: idSchema.optional(),
   /** Corrected name. Falls back to the suggestion's own. */
   name: z.string().trim().min(1).max(255).optional(),
-  notes: z.string().max(5000).optional(),
+  notes: z.string().max(50_000).optional(),
   lat: z.number().min(-90).max(90).optional(),
   lng: z.number().min(-180).max(180).optional(),
   /** `YYYY-MM-DD`. Falls back to the suggestion's resolved local date. */

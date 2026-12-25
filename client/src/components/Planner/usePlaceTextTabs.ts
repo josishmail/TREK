@@ -60,7 +60,7 @@ export function usePlaceTextTabs({
       hint: t('places.notesHintNotes'),
       value: notes,
       markdown: true,
-      maxLength: 2000,
+      maxLength: 50_000,
     },
   ];
   if (dayNotes !== null) {

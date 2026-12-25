@@ -452,8 +452,8 @@ describe('dawarichAcceptSchema', () => {
     expect(dawarichAcceptSchema.safeParse({ target: 'place', name: '' }).success).toBe(false);
     expect(dawarichAcceptSchema.safeParse({ target: 'place', name: 'x'.repeat(255) }).success).toBe(true);
     expect(dawarichAcceptSchema.safeParse({ target: 'place', name: 'x'.repeat(256) }).success).toBe(false);
-    expect(dawarichAcceptSchema.safeParse({ target: 'journal', notes: 'n'.repeat(5000) }).success).toBe(true);
-    expect(dawarichAcceptSchema.safeParse({ target: 'journal', notes: 'n'.repeat(5001) }).success).toBe(false);
+    expect(dawarichAcceptSchema.safeParse({ target: 'journal', notes: 'n'.repeat(50000) }).success).toBe(true);
+    expect(dawarichAcceptSchema.safeParse({ target: 'journal', notes: 'n'.repeat(50001) }).success).toBe(false);
   });
 
   it('DAWARICH-SCHEMA-024 keeps a corrected pin on the planet, edges included', () => {

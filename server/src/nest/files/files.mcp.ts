@@ -158,7 +158,7 @@ export class FilesMcp {
         .min(1)
         .max(Math.ceil(UPLOAD_MAX / 3) * 4)
         .describe('The file bytes, base64-encoded'),
-      description: z.string().max(1000).optional().describe('Free-text description'),
+      description: z.string().max(50_000).optional().describe('Free-text description'),
       reservation_id: idSchema.optional().describe('Booking on the same trip to attach the file to'),
       place_id: idSchema.optional().describe('Place on the same trip to attach the file to'),
       budget_item_id: idSchema.optional().describe('Expense on the same trip to attach the file to (a receipt)'),

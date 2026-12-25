@@ -98,7 +98,7 @@ describe('collabMessageCreateRequestSchema', () => {
     expect(collabMessageCreateRequestSchema.safeParse({ text: 'hi', reply_to: 4 }).success).toBe(true);
     expect(collabMessageCreateRequestSchema.safeParse({ text: '', reply_to: '4' }).success).toBe(true);
     expect(collabMessageCreateRequestSchema.safeParse({}).success).toBe(true);
-    expect(collabMessageCreateRequestSchema.safeParse({ text: 'x'.repeat(5001) }).success).toBe(false);
+    expect(collabMessageCreateRequestSchema.safeParse({ text: 'x'.repeat(50001) }).success).toBe(false);
   });
 });
 

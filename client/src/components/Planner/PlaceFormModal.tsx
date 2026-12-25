@@ -225,7 +225,7 @@ export default function PlaceFormModal(props: PlaceFormModalProps) {
             id={`${fieldId}-day-note`}
             className={TEXTAREA}
             rows={4}
-            maxLength={500}
+            maxLength={50_000}
             value={form.assignment_notes ?? ''}
             onChange={(event) => handleChange('assignment_notes', event.target.value)}
           />

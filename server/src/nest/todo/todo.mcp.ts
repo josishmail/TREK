@@ -69,7 +69,7 @@ export class TodoMcp {
         .regex(/^\d{4}-\d{2}-\d{2}$/)
         .optional()
         .describe('Due date (YYYY-MM-DD)'),
-      description: z.string().max(2000).optional().describe('Additional description'),
+      description: z.string().max(50_000).optional().describe('Additional description'),
       assigned_user_id: idSchema.optional().describe('User ID to assign this task to'),
       priority: z
         .number()
@@ -132,7 +132,7 @@ export class TodoMcp {
         .nullable()
         .optional()
         .describe('Set to null to clear the due date'),
-      description: z.string().max(2000).nullable().optional().describe('Set to null to clear'),
+      description: z.string().max(50_000).nullable().optional().describe('Set to null to clear'),
       assigned_user_id: idSchema.nullable().optional().describe('Set to null to unassign'),
       priority: z
         .number()

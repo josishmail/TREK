@@ -57,7 +57,7 @@ export function kmlToCollectionFile(read: KmlDocumentRead, fileName: string): Co
       collectionFilePlaceSchema.safeParse({
         // Unnamed pins are numbered by their place in the document, as the trip import names them.
         name: (placemark.name || `Placemark ${index + 1}`).slice(0, 500),
-        description: placemark.description ? placemark.description.slice(0, 5000) : null,
+        description: placemark.description ? placemark.description.slice(0, 50_000) : null,
         lat: placemark.lat,
         lng: placemark.lng,
       });

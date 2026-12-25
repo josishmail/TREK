@@ -101,8 +101,8 @@ export type DayTransportRequest = z.infer<typeof dayTransportRequestSchema>;
 // entity fields (both nullable on dayNoteSchema) through create, and an explicit
 // null time on update means "clear" (the legacy raw-body route accepted both).
 export const dayNoteCreateRequestSchema = z.object({
-  text: z.string().min(1).max(500),
-  time: z.string().max(2000).nullable().optional(),
+  text: z.string().min(1).max(50_000),
+  time: z.string().max(50_000).nullable().optional(),
   // A lucide name from NOTE_ICONS or a single emoji; 64 leaves room for a ZWJ
   // sequence with skin-tone modifiers and still keeps the column a label.
   icon: z.string().max(64).nullable().optional(),
@@ -113,8 +113,8 @@ export const dayNoteCreateRequestSchema = z.object({
 export type DayNoteCreateRequest = z.infer<typeof dayNoteCreateRequestSchema>;
 
 export const dayNoteUpdateRequestSchema = z.object({
-  text: z.string().max(500).optional(),
-  time: z.string().max(2000).nullable().optional(),
+  text: z.string().max(50_000).optional(),
+  time: z.string().max(50_000).nullable().optional(),
   icon: z.string().max(64).nullable().optional(),
   color: z.string().max(9).nullable().optional(),
   sort_order: z.number().optional(),

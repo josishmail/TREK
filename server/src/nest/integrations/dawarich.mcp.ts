@@ -110,7 +110,7 @@ export class DawarichMcp {
       tripId: idSchema.optional().describe('Defaults to the trip the stay fell into'),
       dayId: idSchema.optional().describe('Pin it to this day; omitted leaves it unplanned'),
       name: z.string().trim().min(1).max(255).optional(),
-      notes: z.string().max(5000).optional(),
+      notes: z.string().max(50_000).optional(),
       lat: z.number().min(-90).max(90).optional(),
       lng: z.number().min(-180).max(180).optional(),
     },
@@ -142,7 +142,7 @@ export class DawarichMcp {
       suggestionId: idSchema,
       journalId: idSchema.describe('The journey the entry is added to'),
       name: z.string().trim().min(1).max(255).optional().describe('Entry title; defaults to the stay name'),
-      notes: z.string().max(5000).optional().describe('The story text'),
+      notes: z.string().max(50_000).optional().describe('The story text'),
       date: z
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/)

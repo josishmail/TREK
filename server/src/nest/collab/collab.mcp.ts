@@ -94,7 +94,7 @@ export class CollabMcp {
     inputSchema: {
       tripId: idSchema,
       title: z.string().min(1).max(200),
-      content: z.string().max(10000).optional(),
+      content: z.string().max(50_000).optional(),
       category: z.string().max(100).optional().describe('Note category (e.g. "Ideas", "To-do", "General")'),
       color: z
         .string()
@@ -151,7 +151,7 @@ export class CollabMcp {
       tripId: idSchema,
       noteId: idSchema,
       title: z.string().min(1).max(200).optional(),
-      content: z.string().max(10000).optional(),
+      content: z.string().max(50_000).optional(),
       category: z.string().max(100).optional(),
       color: z
         .string()

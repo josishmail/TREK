@@ -470,7 +470,7 @@ export type StationImportance = z.infer<typeof stationImportanceSchema>;
 /** A tour's name, as a create, an edit and a copy take it. */
 export const tourNameSchema = z.string().trim().min(1).max(255);
 /** A tour's description, as a create and an edit take it. */
-export const tourDescriptionSchema = z.string().trim().max(2000).nullable().optional();
+export const tourDescriptionSchema = z.string().trim().max(50_000).nullable().optional();
 
 export const tourWaypointSchema = z.object({
   lat: z.number().finite().min(-90).max(90),

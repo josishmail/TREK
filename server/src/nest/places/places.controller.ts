@@ -47,7 +47,7 @@ import { hexColorSchema, placeImageUrlSchema, placeWebsiteSchema } from '@trek/s
 import type { Response } from 'express';
 import { memoryStorage } from 'multer';
 
-const STRING_LIMITS: Record<string, number> = { name: 200, description: 2000, address: 500, notes: 2000 };
+const STRING_LIMITS: Record<string, number> = { name: 200, description: 50000, address: 500, notes: 50000 };
 const UPLOAD = { storage: memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } };
 
 function validateLengths(body: Record<string, unknown>): void {

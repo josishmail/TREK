@@ -19,6 +19,7 @@ import {
 import { getCategoryIcon } from '../../../../components/shared/categoryIcons'
 import PlaceRating from '../../../../components/shared/StarRating'
 import MarkdownText from '../../../../components/shared/MarkdownText'
+import CollapsibleText from '../../../../components/shared/CollapsibleText'
 import TrackColorPicker from '../../../../components/shared/TrackColorPicker'
 import { resolveTrackColor, inheritedTrackColor } from '../../../../components/Map/trackColors'
 import { avatarSrc } from '../../../../utils/avatarSrc'
@@ -342,7 +343,9 @@ export default function MPlaceSheet({ planner, shell }: MTripSheetsProps) {
                 {visitNote && (
                   <div className="mt-1.5">
                     <span className="sr-only">{t('places.assignmentNotes')}</span>
-                    <MarkdownText className="break-words text-caption leading-snug text-m-muted">{visitNote}</MarkdownText>
+                    <CollapsibleText maxHeight={140} fadeFrom="var(--m-sheetop)">
+                      <MarkdownText className="break-words text-caption leading-snug text-m-muted [overflow-wrap:anywhere]">{visitNote}</MarkdownText>
+                    </CollapsibleText>
                   </div>
                 )}
               </section>
@@ -461,7 +464,9 @@ export default function MPlaceSheet({ planner, shell }: MTripSheetsProps) {
                           {day.title || t('planner.dayN', { n: (day.day_number ?? planner.days.indexOf(day) + 1) || '?' })}
                         </div>
                       )}
-                      <div className="whitespace-pre-wrap text-caption leading-snug text-m-ink [overflow-wrap:anywhere]">{assignment.notes}</div>
+                      <CollapsibleText maxHeight={140} fadeFrom="var(--m-sheetop)">
+                        <div className="whitespace-pre-wrap text-caption leading-snug text-m-ink [overflow-wrap:anywhere]">{assignment.notes}</div>
+                      </CollapsibleText>
                     </div>
                   ))}
                 </div>
@@ -611,7 +616,9 @@ export default function MPlaceSheet({ planner, shell }: MTripSheetsProps) {
               <section className="mt-4">
                 <h3 className={SECTION_TITLE}>{t('places.details.description')}</h3>
                 <div className={`${DETAIL_GROUP} px-3 py-2.5`}>
-                  <MarkdownText className="text-caption leading-snug text-m-ink [overflow-wrap:anywhere]">{place.description}</MarkdownText>
+                  <CollapsibleText maxHeight={160} fadeFrom="var(--m-sheetop)">
+                    <MarkdownText className="text-caption leading-snug text-m-ink [overflow-wrap:anywhere]">{place.description}</MarkdownText>
+                  </CollapsibleText>
                 </div>
               </section>
             )}
@@ -619,7 +626,9 @@ export default function MPlaceSheet({ planner, shell }: MTripSheetsProps) {
               <section className="mt-4">
                 <h3 className={SECTION_TITLE}>{t('mobileTrip.notes')}</h3>
                 <div className={`${DETAIL_GROUP} px-3 py-2.5`}>
-                  <MarkdownText className="text-caption leading-snug text-m-ink [overflow-wrap:anywhere]">{place.notes}</MarkdownText>
+                  <CollapsibleText maxHeight={160} fadeFrom="var(--m-sheetop)">
+                    <MarkdownText className="text-caption leading-snug text-m-ink [overflow-wrap:anywhere]">{place.notes}</MarkdownText>
+                  </CollapsibleText>
                 </div>
               </section>
             )}

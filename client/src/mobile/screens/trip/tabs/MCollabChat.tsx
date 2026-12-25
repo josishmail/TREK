@@ -220,7 +220,7 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
               onPaste={e => { if (e.clipboardData.files.length) addImageFiles(e.clipboardData.files) }}
               placeholder={t('collab.chat.placeholder')}
               aria-label={t('collab.chat.placeholder')}
-              maxLength={5000}
+              maxLength={50_000}
               className="min-h-11 max-h-[100px] min-w-0 flex-1 resize-none rounded-2xl border border-m-rowbr bg-m-sheetop px-3 py-2.5 text-body leading-snug text-m-ink outline-none placeholder:text-m-muted focus-visible:border-m-act"
             />
             <button

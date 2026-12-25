@@ -105,7 +105,7 @@ export class AtlasMcp {
       lat: z.number().optional(),
       lng: z.number().optional(),
       country_code: z.string().length(2).toUpperCase().optional().describe('ISO 3166-1 alpha-2 country code'),
-      notes: z.string().max(1000).optional(),
+      notes: z.string().max(50_000).optional(),
       // #1898 made the target date part of an item's identity, so without this
       // parameter MCP could only ever create one entry per destination — the
       // "same place, different date" case the report calls for was unreachable.

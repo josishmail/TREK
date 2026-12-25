@@ -11,7 +11,7 @@ export const roadtripHazardSchema = z.object({
   id: z.string(),
   source: z.enum(['DWD', 'GDACS']),
   title: z.string().max(2000),
-  description: z.string().max(20000),
+  description: z.string().max(50_000),
   updatedAt: z.string().datetime(),
   validUntil: z.string().datetime().nullable(),
   url: z.string().url(),

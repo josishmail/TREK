@@ -35,6 +35,6 @@ export const assistantKeepFileArgsSchema = z.object({
   reservation_id: idSchema.optional(),
   budget_item_id: idSchema.optional(),
   place_id: idSchema.optional(),
-  description: fileUpdateRequestSchema.shape.description.unwrap().max(1000).optional(),
+  description: fileUpdateRequestSchema.shape.description.unwrap().max(50_000).optional(),
 });
 export type AssistantKeepFileArgs = z.infer<typeof assistantKeepFileArgsSchema>;

@@ -198,7 +198,7 @@ export class TransitMcp {
       provider: adminTransitProviderRequestSchema.shape.provider
         .optional()
         .describe('Provider returned by search_transit_routes'),
-      notes: z.string().max(1000).optional(),
+      notes: z.string().max(50_000).optional(),
       price: bookingPriceSchema.optional().describe('Fare — shown on the journey and linked in the Budget tab'),
       budget_category: bookingBudgetCategorySchema
         .optional()

@@ -10,6 +10,7 @@ import { BlurredCode } from '../shared/BookingCode';
 import { fs } from '../shared/DialogShell';
 import { markdownLinkComponents } from '../shared/markdownLink';
 import { Tooltip } from '../shared/Tooltip';
+import CollapsibleText from '../shared/CollapsibleText';
 import { Field, TypeTile, toneOf, toneTint } from './bookings/bookingParts';
 import { parseMeta } from './bookings/bookingsModel';
 import { SoftPill } from './planParts';
@@ -133,9 +134,11 @@ export default function LinkedBookingCard({
               className="collab-note-md text-content-muted"
               style={{ ...fs(11.5, 'body'), lineHeight: 1.45, wordBreak: 'break-word', overflowWrap: 'anywhere' }}
             >
-              <Markdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownLinkComponents}>
-                {res.notes}
-              </Markdown>
+              <CollapsibleText maxHeight={120} fadeFrom="var(--bg-card)">
+                <Markdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownLinkComponents}>
+                  {res.notes}
+                </Markdown>
+              </CollapsibleText>
             </div>
           )}
         </div>

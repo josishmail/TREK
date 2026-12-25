@@ -245,7 +245,7 @@ export function writeTicketItems(items: TicketItem[]): string {
 
 /** Long enough for a receipt discrepancy or a reimbursement reminder, short
  *  enough that the row stays a row. */
-export const NOTE_MAX = 500
+export const NOTE_MAX = 50_000
 
 /**
  * The note a user actually typed, which is never the receipt blob. Only matters

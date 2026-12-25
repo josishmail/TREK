@@ -43,13 +43,13 @@ describe('dayNoteCreateRequestSchema', () => {
   it('requires non-empty text capped at 500, body capped at 2000', () => {
     expect(dayNoteCreateRequestSchema.safeParse({ text: 'Lunch' }).success).toBe(true);
     expect(dayNoteCreateRequestSchema.safeParse({ text: '' }).success).toBe(false);
-    expect(dayNoteCreateRequestSchema.safeParse({ text: 'x'.repeat(501) }).success).toBe(false);
+    expect(dayNoteCreateRequestSchema.safeParse({ text: 'x'.repeat(50001) }).success).toBe(false);
     // Raised from 250 with #1629: the field carries formatted Markdown now.
-    expect(dayNoteCreateRequestSchema.safeParse({ text: 'ok', time: 'y'.repeat(2000) }).success).toBe(true);
+    expect(dayNoteCreateRequestSchema.safeParse({ text: 'ok', time: 'y'.repeat(50000) }).success).toBe(true);
     expect(
       dayNoteCreateRequestSchema.safeParse({
         text: 'ok',
-        time: 'y'.repeat(2001),
+        time: 'y'.repeat(50001),
       }).success,
     ).toBe(false);
   });
@@ -80,7 +80,7 @@ describe('dayNoteUpdateRequestSchema', () => {
   it('allows omitting text and caps the lengths', () => {
     expect(dayNoteUpdateRequestSchema.safeParse({}).success).toBe(true);
     expect(dayNoteUpdateRequestSchema.safeParse({ icon: '🍽️' }).success).toBe(true);
-    expect(dayNoteUpdateRequestSchema.safeParse({ text: 'x'.repeat(501) }).success).toBe(false);
+    expect(dayNoteUpdateRequestSchema.safeParse({ text: 'x'.repeat(50001) }).success).toBe(false);
     expect(dayNoteUpdateRequestSchema.safeParse({ icon: 'x'.repeat(65) }).success).toBe(false);
   });
 

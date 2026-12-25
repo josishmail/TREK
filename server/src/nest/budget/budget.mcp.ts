@@ -231,7 +231,7 @@ export class BudgetMcp {
         .describe(
           'Booking or transport on this trip the expense belongs to (a booking can carry several), linking it in the planner',
         ),
-      note: z.string().max(500).optional(),
+      note: z.string().max(50_000).optional(),
     },
     annotations: TOOL_ANNOTATIONS_NON_IDEMPOTENT,
     when: budgetAddonOn,
@@ -371,7 +371,7 @@ export class BudgetMcp {
         .nullable()
         .optional()
         .describe('Date the expense occurred, YYYY-MM-DD; null clears it. Omit to leave unchanged.'),
-      note: z.string().max(500).nullable().optional(),
+      note: z.string().max(50_000).nullable().optional(),
       reservation_id: idSchema
         .nullable()
         .optional()
@@ -480,7 +480,7 @@ export class BudgetMcp {
       name: z.string().min(1).max(200),
       category: z.string().max(100).optional().describe(COST_CATEGORY_HINT),
       total_price: z.number().describe('Signed: a negative total records a refund/partial reimbursement (#2176)'),
-      note: z.string().max(500).optional(),
+      note: z.string().max(50_000).optional(),
       userIds: z
         .array(idSchema)
         .optional()
@@ -662,7 +662,7 @@ export class BudgetMcp {
         ),
       note: z
         .string()
-        .max(500)
+        .max(50_000)
         .nullable()
         .optional()
         .describe('A short note on the payment, such as how or where it was paid'),
@@ -731,7 +731,7 @@ export class BudgetMcp {
         .describe('Date the payment actually happened, YYYY-MM-DD. Omit to leave it as recorded.'),
       note: z
         .string()
-        .max(500)
+        .max(50_000)
         .nullable()
         .optional()
         .describe('A short note on the payment; null or blank clears it. Omit to leave it as recorded.'),

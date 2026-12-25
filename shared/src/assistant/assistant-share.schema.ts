@@ -9,7 +9,7 @@ import { z } from 'zod';
  */
 export const assistantShareRequestSchema = z
   .object({
-    text: z.string().trim().min(1).max(5000),
+    text: z.string().trim().min(1).max(50_000),
   })
   .strict();
 export type AssistantShareRequest = z.infer<typeof assistantShareRequestSchema>;

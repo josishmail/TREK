@@ -93,7 +93,7 @@ export function PlaceFormTexts({
             value={tab.value}
             onChange={(e) => onChange(tab.field, e.target.value)}
             rows={3}
-            maxLength={initialTab && tab.field === 'assignment_notes' ? 500 : tab.maxLength}
+            maxLength={initialTab && tab.field === 'assignment_notes' ? 50_000 : tab.maxLength}
             className={BARE_TEXTAREA}
           />
           {tab.markdown && (

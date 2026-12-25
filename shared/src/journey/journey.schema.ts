@@ -211,7 +211,7 @@ export type JourneyPhotoLinkTool = z.infer<typeof journeyPhotoLinkToolSchema>;
 /** The MCP tool `set_journey_photo_caption`: one gallery photo's caption, or null to clear it. */
 export const journeyPhotoCaptionToolSchema = z.strictObject({
   journey_photo_id: idSchema,
-  caption: z.string().max(500).nullable(),
+  caption: z.string().max(50_000).nullable(),
 });
 export type JourneyPhotoCaptionTool = z.infer<typeof journeyPhotoCaptionToolSchema>;
 
@@ -252,7 +252,7 @@ export const journalPluginPhotoInputSchema = z.strictObject({
     .string()
     .min(1)
     .max(14 * 1024 * 1024),
-  caption: z.string().max(2000).optional(),
+  caption: z.string().max(50_000).optional(),
 });
 export type JournalPluginPhotoInput = z.infer<typeof journalPluginPhotoInputSchema>;
 

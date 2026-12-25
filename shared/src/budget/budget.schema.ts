@@ -253,7 +253,7 @@ export const budgetCreateSettlementRequestSchema = z.object({
   // uses the day it was recorded, which is where every older payment already sits.
   settled_at: z.string().nullable().optional(),
   // A free-text note on the payment (#2340); blank stores none.
-  note: z.string().max(500).nullable().optional(),
+  note: z.string().max(50_000).nullable().optional(),
   // Rates to freeze `currency` with when the server has none of its own.
   fallback_fx: budgetFallbackFxSchema.optional(),
 });
@@ -267,7 +267,7 @@ export const budgetUpdateSettlementRequestSchema = z.object({
   currency: z.string().nullable().optional(),
   settled_at: z.string().nullable().optional(),
   // Omitted leaves the note as it is; null or blank clears it (#2340).
-  note: z.string().max(500).nullable().optional(),
+  note: z.string().max(50_000).nullable().optional(),
   fallback_fx: budgetFallbackFxSchema.optional(),
 });
 export type BudgetUpdateSettlementRequest = z.infer<typeof budgetUpdateSettlementRequestSchema>;

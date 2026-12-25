@@ -105,7 +105,7 @@ export class CollabRpc {
   async createMessage(params: Record<string, unknown>, ctx: PluginRpcContext): Promise<unknown> {
     const tripId = rowIdParam(params.tripId, 'tripId');
     const actor = this.guards.requireActor(ctx, 'collab message');
-    if (typeof params.text !== 'string' || params.text.trim() === '' || params.text.length > 4000) {
+    if (typeof params.text !== 'string' || params.text.trim() === '' || params.text.length > 50_000) {
       throw new BadParams('message text is required (max 4000 chars)');
     }
     await this.guards.requireTripEdit(tripId, actor, COLLAB_EDIT_ACTION);

@@ -26,7 +26,7 @@ const PLUGIN: OriginWriter = { kind: 'fixed', origin: 'plugin' };
  * mirrors the ones the REST controller adds. Without them a plugin could store a
  * field the web app refuses with a 400, e.g. a 100k-character place name.
  */
-const PLACE_STR_LIMITS: Record<string, number> = { name: 200, description: 2000, address: 500, notes: 2000 };
+const PLACE_STR_LIMITS: Record<string, number> = { name: 200, description: 50000, address: 500, notes: 50000 };
 
 /**
  * The two URL fields the REST controller pins in validateUrlFields. Same reason

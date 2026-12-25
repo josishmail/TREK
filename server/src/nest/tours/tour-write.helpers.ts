@@ -117,8 +117,8 @@ export function tourRouteFields(input: TourCreateCommand): TourUpdate {
 }
 
 function validateInformationalMetadata(input: TourCreateCommand): void {
-  if (input.description != null && input.description.length > 2000) {
-    throw badRequest('description must be 2000 characters or less');
+  if (input.description != null && input.description.length > 50_000) {
+    throw badRequest('description must be 50000 characters or less');
   }
   if (input.website != null && !tourWebsiteSchema.safeParse(input.website).success) {
     throw badRequest('website must be a valid HTTPS URL without credentials');

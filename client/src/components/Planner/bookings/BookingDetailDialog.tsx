@@ -14,6 +14,7 @@ import { BlurredCode } from '../../shared/BookingCode'
 import { markdownLinkComponents } from '../../shared/markdownLink'
 import NameDialog from '../../shared/NameDialog'
 import { Tooltip } from '../../shared/Tooltip'
+import CollapsibleText from '../../shared/CollapsibleText'
 import PluginFrame from '../../Plugins/PluginFrame'
 import { PluginCardFooter } from '../../Plugins/PluginContributions'
 import { formatMoney, formatTime } from '../../../utils/formatters'
@@ -278,7 +279,9 @@ export default function BookingDetailDialog(p: BookingDetailDialogProps) {
         {r.notes && (
           <Section label={t('reservations.notes')}>
             <div className={`${BOX} collab-note-md px-3.5 py-3 text-content-secondary`} style={{ ...fs(13, 'body'), wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
-              <Markdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownLinkComponents}>{r.notes}</Markdown>
+              <CollapsibleText maxHeight={200} fadeFrom="var(--bg-secondary, var(--bg-card))">
+                <Markdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownLinkComponents}>{r.notes}</Markdown>
+              </CollapsibleText>
             </div>
           </Section>
         )}

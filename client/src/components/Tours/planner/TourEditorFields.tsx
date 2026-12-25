@@ -257,7 +257,7 @@ function TourDescriptionField({ planner, locked }: TourFieldProps) {
         onChange={(event) => {
           if (!locked) planner.setDescription(event.target.value);
         }}
-        maxLength={2000}
+        maxLength={50_000}
         rows={2}
         className={`${INPUT} resize-none`}
       />

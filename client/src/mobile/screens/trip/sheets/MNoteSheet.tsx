@@ -122,7 +122,7 @@ export default function MNoteSheet({ planner, open, payload, onClose }: MNoteShe
     <FormSheetSection>
       <label htmlFor={`${id}-title`} className={`mb-1.5 block ${FORM_LABEL_CLS}`}>{t('common.title')}</label>
       <input id={`${id}-title`} type="text" value={title} onChange={e => setTitle(e.target.value)}
-        required maxLength={500} className={FIELD_CLS} />
+        required maxLength={50_000} className={FIELD_CLS} />
 
       <div className="mt-2 flex min-h-11 items-center justify-between gap-2">
         <label htmlFor={`${id}-detail`} className={FORM_LABEL_CLS}>{t('dayplan.noteSubtitle')}</label>

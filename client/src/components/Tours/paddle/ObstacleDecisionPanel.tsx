@@ -33,7 +33,7 @@ import type { PaddleChecklist } from './usePaddleChecklist';
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
 /** The longest note a decision keeps, as the checklist contract allows it. */
-const NOTE_MAX = 500;
+const NOTE_MAX = 50_000;
 
 /** The notices an entry can call for, in the order they are shown: a ban first, since no decision lifts it. */
 const NOTICE_ORDER = ['bans', 'portage', 'sup'] as const;

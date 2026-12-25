@@ -9,6 +9,7 @@ import MBadge from '../../../components/MBadge';
 import MContextMenu from '../../../components/MContextMenu';
 import MIconBtn from '../../../components/MIconBtn';
 import MConfirmSheet from '../../settings/MConfirmSheet';
+import CollapsibleText from '../../../../components/shared/CollapsibleText';
 import { DETAIL_SECTION_TITLE } from '../sheets/MTripSheetUi';
 import { ConfirmationCode, Field, RESERVATION_FIELD_LABEL, RESERVATION_FIELD_SURFACE } from './tabChrome';
 
@@ -178,11 +179,15 @@ export function CardNotes({ notes, label }: { notes: string | null | undefined; 
   return (
     <div className="mt-2">
       {label && <div className={RESERVATION_FIELD_LABEL}>{label}</div>}
-      <p
-        className={`${RESERVATION_FIELD_SURFACE} flex items-center whitespace-pre-wrap px-[10px] py-1.5 text-m-ink [overflow-wrap:anywhere]`}
+      <div
+        className={`${RESERVATION_FIELD_SURFACE} px-[10px] py-1.5 text-m-ink [overflow-wrap:anywhere]`}
       >
-        <bdi>{notes}</bdi>
-      </p>
+        <CollapsibleText maxHeight={104}>
+          <p className="whitespace-pre-wrap">
+            <bdi>{notes}</bdi>
+          </p>
+        </CollapsibleText>
+      </div>
     </div>
   );
 }

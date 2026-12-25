@@ -608,7 +608,7 @@ export class JourneyMcp {
         .describe('Parallel to asset_ids; anything not named here counts as an image'),
       caption: z
         .string()
-        .max(500)
+        .max(50_000)
         .optional()
         .describe('Stored only when entryId is given, matching the REST routes: the gallery add records no caption'),
       passphrase: z

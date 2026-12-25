@@ -19,6 +19,7 @@ import { dayViaLookup, type ViasByDay } from '../../utils/dayRouteVias'
 import { routeLeg, type LegEnd } from '../Map/dayRouteLeg'
 import GoogleMapsIcon from '../shared/GoogleMapsIcon'
 import PlaceAvatar from '../shared/PlaceAvatar'
+import CollapsibleText from '../shared/CollapsibleText'
 import ConfirmDialog from '../shared/ConfirmDialog'
 import { useContextMenu, ContextMenu } from '../shared/ContextMenu'
 import { useAssistantMenu } from '../Assistant/useAssistantMenu'
@@ -2443,17 +2444,19 @@ const DayPlanSidebar = React.memo(function DayPlanSidebar(props: DayPlanSidebarP
                             <NoteIcon size={14} strokeWidth={1.9} color={noteSkin.iconColor} />
                           </div>
                           <div style={{ flex: 1, minWidth: 0 }}>
-                            <span className="font-semibold text-content" style={{ ...fs(13, 'body'), wordBreak: 'break-word', lineHeight: 1.25 }}>
-                              {note.text}
-                            </span>
-                            {note.time && (
-                              <div className="collab-note-md mt-0.5 text-content-muted" style={{ ...fs(11), lineHeight: 1.4, wordBreak: 'break-word' }}>
-                                {/* A link in a note goes to its own tab, and remarkBreaks
-                                    keeps a single newline a line break — people write notes
-                                    as lines, not as Markdown paragraphs. */}
-                                <Markdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownLinkComponents}>{note.time}</Markdown>
-                              </div>
-                            )}
+                            <CollapsibleText maxHeight={120} fadeFrom={noteSkin.background || 'var(--bg-card)'}>
+                              <span className="font-semibold text-content" style={{ ...fs(13, 'body'), wordBreak: 'break-word', overflowWrap: 'anywhere', lineHeight: 1.25 }}>
+                                {note.text}
+                              </span>
+                              {note.time && (
+                                <div className="collab-note-md mt-0.5 text-content-muted" style={{ ...fs(11), lineHeight: 1.4, wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
+                                  {/* A link in a note goes to its own tab, and remarkBreaks
+                                      keeps a single newline a line break — people write notes
+                                      as lines, not as Markdown paragraphs. */}
+                                  <Markdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownLinkComponents}>{note.time}</Markdown>
+                                </div>
+                              )}
+                            </CollapsibleText>
                           </div>
                         {canEditDays && <div className="dp-note-actions flex flex-none items-center">
                           <div className="reorder-buttons" style={{ flexShrink: 0, display: 'flex', gap: 1, transition: 'opacity 0.15s' }}>

@@ -22,7 +22,7 @@ const TRIP_EDIT_ACTION = 'trip_edit';
 const MEMBER_MANAGE_ACTION = 'member_manage';
 
 /** The REST controller caps these two, while the shared schema leaves them open. */
-const TRIP_STR_LIMITS: Record<string, number> = { title: 200, description: 2000 };
+const TRIP_STR_LIMITS: Record<string, number> = { title: 200, description: 50000 };
 
 /**
  * The trip surface a plugin may reach (#plugins), including the cross-trip feeds and

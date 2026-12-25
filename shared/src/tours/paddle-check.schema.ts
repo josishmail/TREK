@@ -42,7 +42,7 @@ export const obstacleReviewOpSchema = z
     key: obstacleKeySchema,
     op: z.enum(['decide', 'note', 'clear', 'keep']),
     decision: obstacleDecisionSchema.nullable(),
-    note: z.string().trim().max(500).nullable(),
+    note: z.string().trim().max(50_000).nullable(),
     basis: obstacleBasisSchema.nullable(),
   })
   .superRefine((op, ctx) => {

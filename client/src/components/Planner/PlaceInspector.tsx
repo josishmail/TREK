@@ -41,6 +41,7 @@ import type { EndDayControlProps } from '../Roadtrip/EndDayControl'
 import VisitControls, { type RoadtripStayControl } from '../Roadtrip/VisitControls'
 import { DialogButton, DialogIconButton, DialogSection, DeleteButton, FooterSpacer, fs } from '../shared/DialogShell'
 import { BOX, useOpenFile } from './bookings/bookingParts'
+import CollapsibleText from '../shared/CollapsibleText'
 import TripPlaceVisits from '../Collections/TripPlaceVisits'
 import { MoreButton, SoftPill } from './planParts'
 import { InspectorHead } from './PlaceInspectorHead'
@@ -580,7 +581,9 @@ function MarkdownBox({ children }: { children: string }) {
   return (
     <div className={`${BOX} collab-note-md px-3 py-2 text-content-secondary`}
       style={{ ...fs(12.5, 'body'), lineHeight: 1.5, wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
-      <Markdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownLinkComponents}>{children}</Markdown>
+      <CollapsibleText maxHeight={180} fadeFrom="var(--bg-secondary, var(--bg-card))">
+        <Markdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownLinkComponents}>{children}</Markdown>
+      </CollapsibleText>
     </div>
   )
 }

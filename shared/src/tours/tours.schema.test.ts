@@ -587,7 +587,7 @@ describe('city walks (CW-01 to CW-03, CW-10)', () => {
     ]);
     expect(tourCopyRequestSchema.safeParse({ name: 'x'.repeat(256) }).success).toBe(false);
     expect(tourDescriptionSchema.parse(null)).toBeNull();
-    expect(tourDescriptionSchema.safeParse('x'.repeat(2001)).success).toBe(false);
+    expect(tourDescriptionSchema.safeParse('x'.repeat(50001)).success).toBe(false);
   });
 });
 

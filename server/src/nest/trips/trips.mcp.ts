@@ -119,7 +119,7 @@ export class TripsMcp {
       'Create a new trip. Returns the created trip; its day_count is the number of days generated, one per day of the date range.',
     inputSchema: {
       title: z.string().min(1).max(200).describe('Trip title'),
-      description: z.string().max(2000).optional().describe('Trip description'),
+      description: z.string().max(50_000).optional().describe('Trip description'),
       start_date: z
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -215,7 +215,7 @@ export class TripsMcp {
     inputSchema: {
       tripId: idSchema,
       title: z.string().min(1).max(200).optional(),
-      description: z.string().max(2000).nullable().optional().describe('Trip description; null removes it'),
+      description: z.string().max(50_000).nullable().optional().describe('Trip description; null removes it'),
       start_date: z
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/)

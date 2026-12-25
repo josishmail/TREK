@@ -152,7 +152,7 @@ export type Collection = z.infer<typeof collectionSchema>;
 // ── Requests ──────────────────────────────────────────────────────────────
 export const collectionCreateRequestSchema = z.object({
   name: z.string().min(1).max(120),
-  description: z.string().max(2000).nullable().optional(),
+  description: z.string().max(50_000).nullable().optional(),
   color: z
     .string()
     .regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/)

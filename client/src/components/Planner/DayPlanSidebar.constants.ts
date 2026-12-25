@@ -45,7 +45,7 @@ const NOTE_ICON_MAP = Object.fromEntries(NOTE_ICONS.map(({ id, Icon }) => [id, I
 export function getNoteIcon(iconId) { return NOTE_ICON_MAP[iconId] || FileText }
 
 /** The most a day note's detail line may hold, in the desktop dialog and the phone sheet alike. */
-export const DAY_NOTE_DETAIL_MAX = 2000
+export const DAY_NOTE_DETAIL_MAX = 50_000
 
 /** Whether a detail line is close enough to the limit for the counter to warn. */
 export const dayNoteNearLimit = (length: number): boolean => length >= DAY_NOTE_DETAIL_MAX - 100

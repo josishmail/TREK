@@ -52,7 +52,7 @@ export class AssignmentsMcp {
       dayId: idSchema,
       placeId: idSchema,
       ...assignmentCreateScheduleSchema.shape,
-      notes: z.string().max(500).optional(),
+      notes: z.string().max(50_000).optional(),
       tourStageKey: assignmentCreateRequestSchema.shape.tour_stage_key.describe(
         'The key of the stop a stage of a multi-day tour starts at, to put that stage on the day instead of the whole tour',
       ),

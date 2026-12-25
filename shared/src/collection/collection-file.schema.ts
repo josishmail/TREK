@@ -120,11 +120,11 @@ export type CollectionFileLabel = z.infer<typeof collectionFileLabelSchema>;
 
 export const collectionFilePlaceSchema = z.object({
   name: z.string().min(1).max(500),
-  description: z.string().max(5000).nullable().optional(),
+  description: z.string().max(50_000).nullable().optional(),
   lat: z.number().min(-90).max(90).nullable().optional(),
   lng: z.number().min(-180).max(180).nullable().optional(),
   address: z.string().max(1000).nullable().optional(),
-  notes: z.string().max(5000).nullable().optional(),
+  notes: z.string().max(50_000).nullable().optional(),
   price: z.number().nullable().optional(),
   currency: z.string().max(10).nullable().optional(),
   website: droppable(placeWebsiteSchema),
@@ -152,7 +152,7 @@ export const collectionFileSchema = z.object({
    */
   version: z.number().int().min(1),
   name: z.string().min(1).max(120),
-  description: z.string().max(2000).nullable().optional(),
+  description: z.string().max(50_000).nullable().optional(),
   color: hexColor,
   icon: z.string().max(40).nullable().optional(),
   /** ISO timestamp, for a person reading the file. Nothing branches on it. */

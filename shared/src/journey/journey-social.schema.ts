@@ -17,7 +17,7 @@ import { z } from 'zod';
  */
 
 /** The longest comment, in characters. */
-export const JOURNEY_COMMENT_MAX_LENGTH = 2000;
+export const JOURNEY_COMMENT_MAX_LENGTH = 50_000;
 
 /** The longest name a reader without an account signs a comment with. */
 export const JOURNEY_GUEST_NAME_MAX_LENGTH = 60;

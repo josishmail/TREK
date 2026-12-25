@@ -396,9 +396,9 @@ describe('obstacleReviewOpSchema', () => {
   });
 
   it('trims the note and holds what is left to 500 characters', () => {
-    const padded = obstacleReviewOpSchema.parse(op('note', { note: `  ${'a'.repeat(500)}\n` }));
-    expect(padded.note).toBe('a'.repeat(500));
-    expect(opIssues(op('note', { note: 'a'.repeat(501) }))).toEqual([['note', expect.any(String)]]);
+    const padded = obstacleReviewOpSchema.parse(op('note', { note: `  ${'a'.repeat(50000)}\n` }));
+    expect(padded.note).toBe('a'.repeat(50000));
+    expect(opIssues(op('note', { note: 'a'.repeat(50001) }))).toEqual([['note', expect.any(String)]]);
   });
 
   it('refuses an unknown op, a key that names no object, an unknown choice, a broken basis and a missing field', () => {

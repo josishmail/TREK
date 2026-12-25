@@ -135,7 +135,7 @@ function DayNoteEditDialog({ preview, edits, disabled, onEdit, onClose }: Propos
             id={`${id}-note`}
             className={TEXTAREA}
             rows={4}
-            maxLength={2000}
+            maxLength={50_000}
             value={note ?? ''}
             onChange={(e) => change({ noteBody: e.target.value || null })}
           />
