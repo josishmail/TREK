@@ -486,7 +486,7 @@ export class CollabController {
   @UseInterceptors(
     FilesInterceptor('images', MAX_CHAT_IMAGES, {
       fileFilter: collabChatImageFilter,
-      limits: { files: MAX_CHAT_IMAGES, fileSize: 10 * 1024 * 1024 },
+      limits: { files: MAX_CHAT_IMAGES, fileSize: MAX_FILE_SIZE },
     }),
     SpoolCleanupInterceptor,
   )

@@ -1,7 +1,8 @@
+import { MAX_FILE_SIZE } from '../files/files.constants';
 import type { Options } from 'multer';
 import path from 'path';
 
-export const MAX_PLACE_IMAGE_SIZE = 20 * 1024 * 1024; // 20 MB — same cap as covers.
+export const MAX_PLACE_IMAGE_SIZE = MAX_FILE_SIZE;
 /** The picture types a place image may be, whether uploaded or taken from an attachment. */
 export const PLACE_IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
 

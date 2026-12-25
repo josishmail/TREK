@@ -668,7 +668,7 @@ describe('TripsController (parity with the legacy /api/trips route)', async () =
       // The quirk stays quirky: the rejection error carries NO statusCode, so
       // the route answers 500 (pinned by TRIP-P04), not 400.
       expect((verdict('logo.png', 'image/svg+xml')[0] as Error & { statusCode?: number }).statusCode).toBeUndefined();
-      expect(MAX_COVER_SIZE).toBe(20 * 1024 * 1024);
+      expect(MAX_COVER_SIZE).toBe(50 * 1024 * 1024);
     });
   });
 

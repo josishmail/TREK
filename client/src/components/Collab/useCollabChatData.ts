@@ -6,6 +6,7 @@ import type { useTranslation } from '../../i18n';
 import { offlineOr } from '../../utils/needsConnection';
 import type { useToast } from '../shared/Toast';
 import type { ChatMessage, ChatReaction } from './collabModel';
+import { normalizeImageFile } from '../../utils/convertHeic';
 import { MAX_CHAT_IMAGES, useChatImages } from './useChatImages';
 
 /** A full page of messages; a shorter page means there is nothing older to load. */
@@ -185,8 +186,9 @@ export function useCollabChatData({
   }, []);
 
   const addImageFiles = useCallback(
-    (incoming: File[] | FileList) => {
-      images.add(incoming, ({ rejected, overflow }) => {
+    async (incoming: File[] | FileList) => {
+      const normalized = await Promise.all(Array.from(incoming).map(normalizeImageFile));
+      images.add(normalized, ({ rejected, overflow }) => {
         if (rejected) toast.error(t('collab.chat.imageRejected'));
         if (overflow) toast.error(t('collab.chat.imageLimit', { count: MAX_CHAT_IMAGES }));
       });

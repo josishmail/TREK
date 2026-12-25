@@ -47,6 +47,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 
 import type { Request, Response } from 'express';
 import type { Options } from 'multer';
+import { MAX_FILE_SIZE } from '../files/files.constants';
 import { rm } from 'node:fs/promises';
 import path from 'path';
 
@@ -54,7 +55,7 @@ const WINDOW = 15 * 60 * 1000;
 const ALLOWED_AVATAR_EXTS = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
 const ALLOWED_AVATAR_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp']);
 const INVALID_AVATAR_MESSAGE = 'Only image files (jpg, png, gif, webp) are allowed';
-export const MAX_AVATAR_SIZE = 5 * 1024 * 1024;
+export const MAX_AVATAR_SIZE = MAX_FILE_SIZE;
 // Consumed by auth.module.ts's MulterModule factory; the storage engine (spool
 // destination + UUID filename) comes from the storage upload factory.
 export const AVATAR_FILE_FILTER: Options['fileFilter'] = (_req, file, cb) => {

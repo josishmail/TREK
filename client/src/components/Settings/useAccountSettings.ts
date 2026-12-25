@@ -7,6 +7,7 @@ import { useTranslation } from '../../i18n';
 import { useAuthStore } from '../../store/authStore';
 import { getApiErrorMessage, type UserWithOidc } from '../../types';
 import { formatDisplayDateTime } from '../../utils/dateFormat';
+import { normalizeImageFile } from '../../utils/convertHeic';
 import { downloadBlob } from '../../utils/fileDownload';
 import { passwordErrorKey } from '../../utils/passwordError';
 import { useToast } from '../shared/Toast';
@@ -137,7 +138,7 @@ export function useAccountSettings({ avatarRemoveErrorKey, ignoreEmptyBackupCode
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      await uploadAvatar(file);
+      await uploadAvatar(await normalizeImageFile(file));
       toast.success(t('settings.avatarUploaded'));
     } catch {
       toast.error(t('settings.avatarError'));

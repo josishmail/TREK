@@ -47,11 +47,12 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { MAX_TRIP_DAYS, type ActiveTripResponse, type TripSearchResponse } from '@trek/shared';
 
+import { MAX_FILE_SIZE } from '../files/files.constants';
 import type { Request, Response } from 'express';
 import type { Options } from 'multer';
 import path from 'path';
 
-export const MAX_COVER_SIZE = 20 * 1024 * 1024;
+export const MAX_COVER_SIZE = MAX_FILE_SIZE;
 // Still needed by the Unsplash cover download (a raw-fs writer until the
 // caches/downloads slice); the multer destination moved to the storage spool.
 // Consumed by trips.module.ts's MulterModule factory. Quirk preserved on

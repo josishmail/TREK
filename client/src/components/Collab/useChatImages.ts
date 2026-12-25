@@ -21,7 +21,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
  */
 export const CHAT_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp']
 export const MAX_CHAT_IMAGES = 4
-export const MAX_CHAT_IMAGE_BYTES = 10 * 1024 * 1024
+export const MAX_CHAT_IMAGE_BYTES = 50 * 1024 * 1024
 
 interface PickedImage {
   file: File

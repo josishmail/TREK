@@ -16,6 +16,7 @@ import { MailerModule } from '../notifications/mailer/mailer.module';
 import { NotificationsModule } from '../notifications/notifications.module';
 import { SchedulingModule } from '../scheduling/scheduling.module';
 import { buildStorageUploadOptions } from '../storage/storage-upload.factory';
+import { MAX_FILE_SIZE } from '../files/files.constants';
 import { StorageModule } from '../storage/storage.module';
 import { StorageService } from '../storage/storage.service';
 import { JourneyBookDesignModule } from './journey-book-design.module';
@@ -54,7 +55,7 @@ import { MulterModule } from '@nestjs/platform-express';
       useFactory: (storage: StorageService, allowedTypes: AllowedFileTypesService) =>
         buildStorageUploadOptions(storage, {
           category: 'journey',
-          maxSize: 20 * 1024 * 1024,
+          maxSize: MAX_FILE_SIZE,
           fileFilter: journeyImageFileFilter(allowedTypes),
           filename: journeyUploadFilename,
         }),

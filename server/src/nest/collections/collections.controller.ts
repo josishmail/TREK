@@ -65,10 +65,11 @@ import {
   successResponseSchema,
 } from '@trek/shared';
 
+import { MAX_FILE_SIZE } from '../files/files.constants';
 import { memoryStorage, type Options } from 'multer';
 import path from 'path';
 
-export const MAX_COVER_SIZE = 20 * 1024 * 1024;
+export const MAX_COVER_SIZE = MAX_FILE_SIZE;
 // A map file is read and dropped, never stored: held in memory under the trip map import's cap.
 const MAP_UPLOAD = { storage: memoryStorage(), limits: { fileSize: MAX_COLLECTION_MAP_UPLOAD_BYTES } };
 // Duplicated on purpose from trips.controller.ts (historical parity — no
